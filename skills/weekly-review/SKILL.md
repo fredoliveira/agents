@@ -70,7 +70,7 @@ Fill them in:
 Then write it to `Weekly/<gggg-[W]ww>.md`:
 
 - **If the weekly note exists:** populate the three subsections under `## Review` in place — replace the empty placeholder bullets with your content, and leave the rest of the note (Days, anything the user added) untouched. If the user has already written content under a subsection, append rather than overwrite.
-- **If the weekly note does not exist:** create it from `Meta/Templates/Weekly Note Template.md`. The template uses Templater syntax (`<% %>`), which only runs inside Obsidian — so render the equivalent content yourself: the `note/weekly` tag, a `# Week ww, gggg` heading, the date range, a `## Days` list linking each day (`[[YYYY-MM-DD|dddd, MMM D]]`), and the `## Review` section with the three subsections filled in.
+- **If the weekly note does not exist:** create it from `Meta/Templates/Weekly Note Template.md`. The template uses Templater syntax (`<% %>`), which only runs inside Obsidian — so render the equivalent content yourself: a `created:` property set to today's date (`YYYY-MM-DD`), the `note/weekly` tag, a `# Week ww, gggg` heading, the date range, a `## Days` list linking each day (`[[YYYY-MM-DD|dddd, MMM D]]`), and the `## Review` section with the three subsections filled in.
 
 ### 6. Confirm and offer next steps
 
