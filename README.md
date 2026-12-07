@@ -6,9 +6,34 @@ This is a set of custom skills and agent files for AI agents like Pi, Claude Cod
 
 ## Installation
 
-- Clone this repository somewhere
-- Read (please, *always read install scripts*), customize, and run `./install.sh` to symlink these to your agent folders
-- Share your own skills if you have them!
+1. Clone this repository somewhere permanent. The skills are installed as symlinks, so moving or deleting the clone breaks them:
+
+   ```sh
+   git clone git@github.com:fredoliveira/agents.git ~/code/agents
+   cd ~/code/agents
+   ```
+
+2. Read the install script (please, *always read install scripts*), then run it:
+
+   ```sh
+   ./install.sh                 # stable skills
+   ./install.sh --experimental  # stable + experimental skills
+   ```
+
+   This symlinks each skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (the shared folder other agents, like Codex, read from). It is safe to re-run: it refreshes its own links, removes links to skills that no longer exist in the repo, and never touches a real folder that already has the same name.
+
+3. Restart your agent so it picks up the new skills.
+
+To update, `git pull` - the symlinks pick up changes automatically. Re-run `./install.sh` after a pull that adds, renames or removes a skill. To remove everything, run `./install.sh --uninstall`.
+
+### Requirements
+
+- **Vault location:** the vault skills (`organize-inbox`, `index-atomic-notes`, `find-place-coordinates`, `weekly-review`) use paths relative to the vault, so start your agent from the vault's root folder.
+- **`done`** uses Obsidian's command line tool (`obsidian`). Turn it on in Obsidian's settings and check that `obsidian vault` works in a terminal.
+- **`backup-vault`** backs up `~/Documents/obsidian/umwelt` to `~/Documents/obsidian/backups` by default. Set `VAULT_DIR` and `BACKUP_DIR` to use other folders.
+- **`youtube-to-atoms`** (experimental) needs Python 3 and `yt-dlp` (`python3 -m pip install yt-dlp`). It writes to `~/Documents/obsidian/yt` unless `YT_VAULT` is set.
+
+Share your own skills if you have them!
 
 ## Obsidian skills
 

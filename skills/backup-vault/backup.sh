@@ -20,8 +20,8 @@
 
 set -euo pipefail
 
-VAULT="${VAULT_DIR:-/Users/fred/Documents/obsidian/umwelt}"
-BACKUP_DIR="${BACKUP_DIR:-/Users/fred/Documents/obsidian/backups}"
+VAULT="${VAULT_DIR:-$HOME/Documents/obsidian/umwelt}"
+BACKUP_DIR="${BACKUP_DIR:-$HOME/Documents/obsidian/backups}"
 PREFIX="umwelt"
 
 # Retention knobs
